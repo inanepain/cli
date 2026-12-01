@@ -397,21 +397,21 @@ class Cli {
         if ($length < 0 || ($is_width && (null === $length || false === $length)))
             return false;
 
-        // Need this for normalization below and other uses.
+        // Need this for normalisation below and other uses.
         $safe_strlen = static::safeStrlen($str, $encoding);
 
         // Normalise `$length` when not specified - PHP 5.3 substr takes false as full length, PHP > 5.3 takes null.
         if (null === $length || false === $length)
             $length = $safe_strlen;
 
-        // Normalize `$start` - various methods treat this differently.
+        // Normalise `$start` - various methods treat this differently.
         if ($start > $safe_strlen)
             return '';
 
         if ($start < 0 && -$start > $safe_strlen)
             $start = 0;
 
-        // Allow for selective testings - "1" bit set tests grapheme_substr(), "2" preg_split( '/\X/' ), "4" mb_substr(), "8" substr().
+        // Allow for selective testings - "1" bit set tests grapheme_substr(), "2" preg_split('/\X/'), "4" mb_substr(), "8" substr().
         $test_safe_substr = getenv('PHP_CLI_TOOLS_TEST_SAFE_SUBSTR');
 
         // Assume UTF-8 if no encoding given - `grapheme_substr()` will return false (not null like `grapheme_strlen()`) if given non-UTF-8 string.
@@ -465,22 +465,22 @@ class Cli {
             // See if it's all EAW.
             if (function_exists('mb_substr') && preg_match_all($eaw_regex, $str) === $length) {
                 // Just halve the length so (rounded down to a minimum of 1).
-                $str = mb_substr($str, 0, max((int)($length / 2), 1), 'UTF-8');
+                $str = mb_substr($str, 0, max(($length / 2), 1), 'UTF-8');
             } else {
                 // Explode a string into an array of UTF-8 chars. Based on core `_mb_substr()` in "wp-includes/compat.php".
                 $chars = preg_split('/([\x00-\x7f\xc2-\xf4][^\x00-\x7f\xc2-\xf4]*)/', $str, $length + 1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
                 $cnt = min(count($chars), $length);
-                $width = $length;
 
-                for($length = 0; $length < $cnt && $width > 0; $length++) {
-                    $width -= preg_match($eaw_regex, $chars[$length]) ? 2 : 1;
+                // CHECK: Test this still works after simplifying variables.
+                for($len = 0; $len < $cnt && $length > 0; $len++) {
+                    $length -= preg_match($eaw_regex, $chars[$len]) ? 2 : 1;
                 }
                 // Round down to a minimum of 1.
-                if ($width < 0 && $length > 1) {
-                    $length--;
+                if ($length < 0 && $len > 1) {
+                    $len--;
                 }
 
-                return implode('', array_slice($chars, 0, $length));
+                return implode('', array_slice($chars, 0, $len));
             }
         }
 
@@ -600,7 +600,7 @@ class Cli {
      *               the second element is the Mark characters' regex pattern.
      */
     public static function getUnicodeRegexes(): array {
-        static $eaw_regex; // East Asian Width regex. Characters that count as 2 characters as they're "wide" or "fullwidth". See http://www.unicode.org/reports/tr11/tr11-19.html
+        static $eaw_regex; // East Asian Width regex. Characters that count as 2 characters as they're "wide" or "fullwidth". See http://www.unicode.org/reports/tr11/tr11-19.html.
         static $m_regex;   // Mark characters' regex (Unicode property "M") - mark combining "Mc", mark enclosing "Me" and mark non-spacing "Mn" chars that should be ignored for spacing purposes.
 
         // Load both regexes generated from Unicode data.
