@@ -471,7 +471,6 @@ class Cli {
                 $chars = preg_split('/([\x00-\x7f\xc2-\xf4][^\x00-\x7f\xc2-\xf4]*)/', $str, $length + 1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
                 $cnt = min(count($chars), $length);
 
-                // CHECK: Test this still works after simplifying variables.
                 for($len = 0; $len < $cnt && $length > 0; $len++) {
                     $length -= preg_match($eaw_regex, $chars[$len]) ? 2 : 1;
                 }
