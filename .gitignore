@@ -3,3 +3,4 @@ vendor
 .*.swp
 composer.lock
 *.cache
+/doc/api

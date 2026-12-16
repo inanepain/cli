@@ -6,6 +6,7 @@
  * Utilities to simplify working with the console.
  *
  * $Id$
+ *
  * $Date$
  *
  * PHP version 8.5
@@ -17,8 +18,6 @@
  *
  * @license UNLICENSE
  * @license https://unlicense.org/UNLICENSE UNLICENSE
- *
- * _version_ $version
  */
 
 namespace Inane\Cli\Tree;

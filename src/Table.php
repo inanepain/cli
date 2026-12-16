@@ -4,6 +4,7 @@
  * Inane: Cli
  * Utilities to simplify working with the console.
  * $Id$
+ *
  * $Date$
  * PHP version 8.5
  *
