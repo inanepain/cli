@@ -33,6 +33,8 @@ use Inane\Cli\{
     Streams};
 
 use function intval;
+use function str_pad;
+use function str_repeat;
 use function strval;
 
 /**
@@ -42,7 +44,7 @@ use function strval;
  *
  *   ^MSG  PER% [=======================            ]  00:00 / 00:00$
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class Bar extends Progress {
 	protected $_bars = '=>';
@@ -55,9 +57,9 @@ class Bar extends Progress {
 	 * and estimated total time.
 	 *
 	 * @param boolean  $finish  `true` if this was called from
-	 *                          `cli\Notify::finish()`, `false` otherwise.
+	 *                          `Cli\Notify::finish()`, `false` otherwise.
 	 *
-	 * @see cli\out()
+	 * @see Cli::out()
 	 * @see Notify::formatTime()
 	 * @see Notify::elapsed()
 	 * @see Progress::estimated()
@@ -66,8 +68,11 @@ class Bar extends Progress {
 	 */
 	public function display(bool $finish = false): void {
 		$_percent = $this->percent();
+        $percent = $_percent * 100
+                |> floor(...)
+                |> strval(...)
+                |> str_pad(?, 3);
 
-		$percent = str_pad(strval(floor($_percent * 100)), 3);
 		$msg = $this->_message;
 		$msg = Streams::render($this->_formatMessage, compact('msg', 'percent'));
 
@@ -81,7 +86,12 @@ class Bar extends Progress {
 			$size = 0;
 		}
 
-		$bar = str_repeat($this->_bars[0], intval(floor($_percent * $size))) . $this->_bars[1];
+        $bar = $_percent * $size
+                |> floor(...)
+                |> intval(...)
+                |> str_repeat($this->_bars[0], ?)
+        ;
+        $bar .= $this->_bars[1];
 		$bar = substr(str_pad($bar, $size, ' '), 0, $size);
 
 		Streams::out($this->_format, compact('msg', 'bar', 'timing'));
@@ -96,7 +106,7 @@ class Bar extends Progress {
 	 *
 	 * @see Notify::tick()
 	 */
-	public function tick(int $increment = 1, ?string $msg = null) {
+	public function tick(int $increment = 1, ?string $msg = null): void {
 		if ($msg) {
 			$this->_message = $msg;
 		}
