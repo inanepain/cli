@@ -31,11 +31,10 @@
 
 Requirements
 
-* PHP >= 8.5
-
-Suggested PHP extensions
-
-* mbstring - Used for calculating string widths.
+* PHP >= 8.6
+* `ext-intl`
+* `ext-mbstring`
+* `ext-posix`
 
 <<<
 
@@ -55,36 +54,47 @@ composer require {pkg-id}
 
 == Function List
 
-* `Inane\Cli\out($msg, ...)`
-* `Inane\Cli\out_padded($msg, ...)`
-* `Inane\Cli\err($msg, ...)`
-* `Inane\Cli\line($msg = '', ...)`
-* `Inane\Cli\input()`
-* `Inane\Cli\prompt($question, $default = false, $marker = ':')`
-* `Inane\Cli\choose($question, $choices = 'yn', $default = 'n')`
-* `Inane\Cli\menu($items, $default = false, $title = 'Choose an Item')`
+Static methods of `Inane\Cli\Cli`:
+
+* `Cli::out(string $msg = '', ...$options)`
+* `Cli::outPadded(string $msg = '', ...$options)`
+* `Cli::err(string $msg = '', ...$options)`
+* `Cli::line(string $msg = '', ...$options)`
+* `Cli::input(?string $format = null, mixed $default = null, bool $hide = false)`
+* `Cli::prompt(string $question, null|false|string $default = null, string $marker = ': ', bool $hide = false)`
+* `Cli::choose(string $question, string $choice = 'yn', string $default = 'n')`
+* `Cli::confirm(string $question, bool $default = false)`
+* `Cli::menu(array $items, int|string|false|null $default = null, string $title = 'Choose an item', int $start = 0)`
+
+`$options` are either `sprintf` arguments or a single array replacing `{:key}` placeholders.
 
 == Progress Indicators
 
-* `Inane\Cli\notify\Dots($msg, $dots = 3, $interval = 100)`
-* `Inane\Cli\notify\Spinner($msg, $interval = 100)`
-* `Inane\Cli\progress\Bar($msg, $total, $interval = 100)`
+* `new Inane\Cli\Notify\Dots($msg, $dots = 3, $interval = 100)`
+* `new Inane\Cli\Notify\Spinner(string $msg, int $interval = 100)`
+* `new Inane\Cli\Progress\Bar($msg, $total, $interval = 100)`
+
+Call `tick()` for each step and `finish()` when done.
 
 == Tabular Display
 
-* `Inane\Cli\Table::__construct(array $headers = null, array $rows = null)`
+* `Inane\Cli\Table::__construct(?array $headers = null, ?array $rows = null, ?array $footers = null)`
 * `Inane\Cli\Table::setHeaders(array $headers)`
+* `Inane\Cli\Table::setFooters(array $footers)`
 * `Inane\Cli\Table::setRows(array $rows)`
-* `Inane\Cli\Table::setRenderer(cli\table\Renderer $renderer)`
+* `Inane\Cli\Table::setRenderer(Inane\Cli\Table\Renderer $renderer)`
 * `Inane\Cli\Table::addRow(array $row)`
 * `Inane\Cli\Table::sort($column)`
+* `Inane\Cli\Table::countRows()`
+* `Inane\Cli\Table::getDisplayLines()`
 * `Inane\Cli\Table::display()`
+* `Inane\Cli\Table::resetTable()`
 
-The display function will detect if output is piped and, if it is, render a tab delimited table instead of the ASCII
-table rendered for visual display.
+The constructor will detect if output is piped and, if it is, use a tab delimited renderer instead of the ASCII
+table renderer used for visual display.
 
 You can also explicitly set the renderer used by calling `Inane\Cli\Table::setRenderer()` and giving it an instance of one
-of the concrete `Inane\Cli\table\Renderer` classes.
+of the concrete `Inane\Cli\Table\Renderer` classes: `Ascii` or `Tabular`.
 
 == TextTable Display
 
@@ -100,19 +110,50 @@ echo $tt->render();
 
 == Tree Display
 
-* `Inane\Cli\Tree::__construct()`
 * `Inane\Cli\Tree::setData(array $data)`
-* `Inane\Cli\Tree::setRenderer(cli\tree\Renderer $renderer)`
+* `Inane\Cli\Tree::setRenderer(Inane\Cli\Tree\Renderer $renderer)`
 * `Inane\Cli\Tree::render()`
 * `Inane\Cli\Tree::display()`
 
+Set a renderer, `Ascii` or `Markdown`, before rendering.
+
+== Coloured Output
+
+`Inane\Cli\Pencil` writes text in a colour and style from the `Pencil\Colour` and `Pencil\Style` enums.
+
+[source,php]
+----
+use Inane\Cli\Pencil;
+use Inane\Cli\Pencil\Colour;
+use Inane\Cli\Pencil\Style;
+
+$pencil = new Pencil(Colour::Green, Style::Bold);
+$pencil->line('Success');
+----
+
+`Inane\Cli\Colors` handles inline colour tokens and `Inane\Cli\Beep` sounds the terminal bell.
+
 == Argument Parser
 
-Argument parsing uses a simple framework for taking a list of command line arguments,
-usually straight from `$_SERVER['argv']`, and parses the input against a set of
-defined rules.
+`Inane\Cli\Arguments` takes the command line arguments from `$_SERVER['argv']`
+and parses them against a set of defined flags and options.
 
-Check `examples/arguments.php` for an example.
+[source,php]
+----
+use Inane\Cli\Arguments;
+
+$arguments = new Arguments(['strict' => true]);
+$arguments->addFlag(['help', 'h'], 'Show this help screen');
+$arguments->addOption(['name', 'n'], ['default' => 'World', 'description' => 'Name to greet']);
+$arguments->parse();
+
+if ($arguments['help']) echo $arguments->getHelpScreen();
+else echo "Hello {$arguments['name']}" . PHP_EOL;
+----
+
+In strict mode `parse` throws `Inane\Cli\Arguments\InvalidArguments` for unknown arguments.
+
+Check `examples/arguments.php` for another example.
 
 == Usage
 
