@@ -33,7 +33,7 @@ use function is_null;
  *
  * Good old beep from the console.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class Beep implements Stringable {
     /**

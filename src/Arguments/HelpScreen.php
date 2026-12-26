@@ -42,7 +42,7 @@ use const PHP_EOL;
 /**
  * Renders formatted help text for command-line argument flags and options.
  *
- * @version 1.0.3
+ * @version $Version$
  */
 class HelpScreen implements Stringable {
     /**

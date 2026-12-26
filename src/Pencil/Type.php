@@ -27,7 +27,7 @@ namespace Inane\Cli\Pencil;
 /**
  * Colour
  *
- * @version 0.1.0
+ * @version $Version$
  */
 enum Type: int {
     case Plain            = 30;

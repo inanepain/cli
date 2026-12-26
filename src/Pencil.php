@@ -51,7 +51,7 @@ use const STR_PAD_RIGHT;
  * Digital crayons used to build your stationary.
  * It's worth having a look at the simple example.
  *
- * @version 0.5.0
+ * @version $Version$
  */
 class Pencil implements Stringable {
     //#region Class Constants

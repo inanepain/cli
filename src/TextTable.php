@@ -45,7 +45,7 @@ use const true;
  *
  * Builds a passable console table from arrays.
  *
- * @version 0.2.3
+ * @version $Version$
  */
 class TextTable implements Stringable {
     /**

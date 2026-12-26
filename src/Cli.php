@@ -65,7 +65,7 @@ use const true;
  *
  * TODO: version bump
  *
- * @version 0.12.0
+ * @version $Version$
  */
 class Cli {
     /**

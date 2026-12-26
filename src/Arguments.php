@@ -58,7 +58,7 @@ use const true;
  *
  * Parses command line arguments.
  *
- * @version 1.2.0
+ * @version $Version$
  */
 class Arguments implements ArrayAccess, JSONable {
     /** Whether invalid arguments cause parsing to throw an exception. */

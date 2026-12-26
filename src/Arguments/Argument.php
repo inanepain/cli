@@ -37,7 +37,7 @@ use function substr;
  *
  * Represents an Argument or a value and provides several helpers related to parsing an argument list.
  *
- * @version 1.0.1
+ * @version $Version$
  */
 class Argument extends Memoize implements Stringable {
     /**

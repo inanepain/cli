@@ -30,7 +30,7 @@ use Inane\Stdlib\Enum\CoreEnumTrait;
 /**
  * Shell Type
  *
- * @version 0.1.0
+ * @version $Version$
  */
 enum Environment: int implements CoreEnumInterface {
     case None			= 1 << 0;

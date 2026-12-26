@@ -29,7 +29,7 @@ namespace Inane\Cli\Table;
  *
  * Table renderers are used to change how a table is displayed.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 abstract class Renderer {
 	protected $_widths = [];

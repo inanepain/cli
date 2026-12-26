@@ -27,7 +27,7 @@ namespace Inane\Cli\TextTable;
 /**
  * Definition
  *
- * @version 0.2.0
+ * @version $Version$
  */
 enum DefinitionRule {
     // Definition widths are used as a minimum. Individual cells grow to fit text.

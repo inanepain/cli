@@ -43,7 +43,7 @@ use const true;
  *
  * Reference: http://graphcomp.com/info/specs/ansi_col.html#colors
  *
- * @version 1.0.3
+ * @version $Version$
  */
 class Colors {
 	static protected array $_colors = [

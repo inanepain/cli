@@ -29,7 +29,7 @@ namespace Inane\Cli\Table;
  *
  * The tabular renderer is used for displaying data in a tabular format.
  *
- * @version 0.1.0
+ * @version $Version$
  */
 class Tabular extends Renderer {
 	/**

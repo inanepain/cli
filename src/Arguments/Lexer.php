@@ -36,7 +36,7 @@ use function count;
 /**
  * Lexer
  *
- * @version 1.0.1
+ * @version $Version$
  */
 class Lexer extends Memoize implements Iterator {
     /**

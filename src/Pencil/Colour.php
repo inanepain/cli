@@ -32,7 +32,7 @@ use InvalidArgumentException;
 /**
  * Colour
  *
- * @version 0.1.0
+ * @version $Version$
  */
 enum Colour: int implements CoreEnumInterface {
     /**

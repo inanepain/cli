@@ -75,7 +75,7 @@ use const true;
 /**
  * Streams
  *
- * @version 1.1.0
+ * @version $Version$
  */
 class Streams {
     /**

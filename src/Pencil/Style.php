@@ -30,7 +30,7 @@ use Inane\Stdlib\Enum\CoreEnumTrait;
 /**
  * Style
  *
- * @version 0.1.1
+ * @version $Version$
  */
 enum Style: int implements CoreEnumInterface {
     case Plain      = 0;

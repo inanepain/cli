@@ -41,7 +41,7 @@ use const PHP_OS_FAMILY;
  *
  * Offering shell-related tasks such as information on width.
  *
- * @version 1.0.0
+ * @version $Version$
  */
 class Shell {
     /**

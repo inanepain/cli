@@ -58,7 +58,7 @@ use const true;
  *
  * The ASCII renderer renders tables with ASCII borders.
  *
- * @version 1.0.1
+ * @version $Version$
  */
 class Ascii extends Renderer {
     protected array $_characters = [

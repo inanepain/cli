@@ -32,7 +32,7 @@ use function method_exists;
 /**
  * Memo cache
  *
- * @version 0.1.0
+ * @version $Version$
  */
 abstract class Memoize {
     /**
